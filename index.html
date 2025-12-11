@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conserto de Celulares - Técnico Especializado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        nav button {
+            padding: 10px 20px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        nav button.active {
+            background: #764ba2;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .content {
+            padding: 40px 20px;
+            min-height: 400px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .pix-section {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .pix-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .qr-code img {
+            width: 250px;
+            height: 250px;
+        }
+
+        .pix-key {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            word-break: break-all;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ead50;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .about-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .about-section p {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .guarantee {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .guarantee h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #e9ecef;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .service-list {
+                grid-template-columns: 1fr;
+            }
+
+            .qr-code img {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Conserto de Celulares</h1>
+            <p>Técnico Especializado - Atendimento Rápido e Garantido</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('home')">Home</button>
+            <button class="nav-btn" onclick="showSection('servicos')">Serviços</button>
+            <button class="nav-btn" onclick="showSection('orcamento')">Orçamento</button>
+            <button class="nav-btn" onclick="showSection('pagamento')">Pagamento</button>
+            <button class="nav-btn" onclick="showSection('contato')">Contato</button>
+            <button class="nav-btn" onclick="showSection('sobre')">Sobre</button>
+        </nav>
+
+        <div class="content">
+            <!-- HOME -->
+            <div id="home" class="section active">
+                <h2>Bem-vindo! 👋</h2>
+                <p style="font-size: 1.1em; color: #555; line-height: 1.8;">
+                    Sou um técnico especializado em conserto de celulares com mais de 10 anos de experiência. 
+                    Ofereço serviços de qualidade, com peças originais e garantia em todos os trabalhos.
+                </p>
+                <div class="guarantee">
+                    <h4>✅ Por que escolher nossos serviços?</h4>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>Atendimento rápido e eficiente</li>
+                        <li>Peças originais e de qualidade</li>
+                        <li>Garantia em todos os serviços</li>
+                        <li>Preços competitivos</li>
+                        <li>Técnico experiente e confiável</li>
+                    </ul>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://wa.me/SEU_NUMERO?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20conserto%20de%20celular." 
+                       class="btn-whatsapp" target="_blank">
+                        💬 Fale Comigo no WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- SERVIÇOS -->
+            <div id="servicos" class="section">
+                <h2>Nossos Serviços 🛠️</h2>
+                <div class="service-list">
+                    <div class="service-card">
+                        <h3>📱 Troca de Tela</h3>
+                        <p>Substituição de tela quebrada ou danificada com peças originais.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>🔋 Troca de Bateria</h3>
+                        <p>Bateria nova com garantia. Seu celular voltará a durar o dia todo!</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>⚙️ Conserto de Placa</h3>
+                        <p>Reparo de problemas na placa-mãe e componentes eletrônicos.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>💾 Atualização de Software</h3>
+                        <p>Atualização do sistema operacional e resolução de problemas de software.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>🧹 Limpeza e Manutenção</h3>
+                        <p>Limpeza interna, remoção de poeira e manutenção preventiva.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>🔌 Outros Reparos</h3>
+                        <p>Conserto de botões, conectores, câmera e outros componentes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ORÇAMENTO -->
+            <div id="orcamento" class="section">
+                <h2>Solicite um Orçamento 📋</h2>
+                <form onsubmit="enviarOrcamento(event)">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone/WhatsApp *</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelo">Modelo do Celular *</label>
+                        <input type="text" id="modelo" name="modelo" placeholder="Ex: iPhone 12, Samsung Galaxy S21" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="problema">Qual é o problema? *</label>
+                        <textarea id="problema" name="problema" placeholder="Descreva detalhadamente o problema do seu celular..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servico">Tipo de Serviço *</label>
+                        <select id="servico" name="servico" required>
+                            <option value="">Selecione um serviço</option>
+                            <option value="Troca de Tela">Troca de Tela</option>
+                            <option value="Troca de Bateria">Troca de Bateria</option>
+                            <option value="Conserto de Placa">Conserto de Placa</option>
+                            <option value="Atualização de Software">Atualização de Software</option>
+                            <option value="Limpeza e Manutenção">Limpeza e Manutenção</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar Orçamento via WhatsApp</button>
+                </form>
+            </div>
+
+            <!-- PAGAMENTO -->
+            <div id="pagamento" class="section">
+                <h2>Formas de Pagamento 💳</h2>
+                
+                <div class="pix-section">
+                    <h3>💰 Pagamento via PIX</h3>
+                    <p style="margin-bottom: 20px; color: #666;">
+                        Aceito pagamentos via Pix! Rápido, seguro e sem taxas.
+                    </p>
+
+                    <div class="qr-code">
+                        <!-- SUBSTITUA PELA URL DO SEU QR CODE PIX -->
+                        <img src="https://via.placeholder.com/250?text=SEU+QR+CODE+PIX" alt="QR Code Pix">
+                    </div>
+
+                    <div class="pix-key">
+                        <!-- SUBSTITUA PELA SUA CHAVE PIX -->
+                        seu.matheuss1278@outlook.com
+                    </div>
+
+                    <p style="color: #666; margin-top: 20px;">
+                        <strong>Ou copie a chave Pix acima e faça a transferência pelo seu banco!</strong>
+                    </p>
+                </div>
+
+                <div style="background: #e7f3ff; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">ℹ️ Informações Importantes</h4>
+                    <ul style="margin-left: 20px; color: #555;">
+                        <li>Pagamento após a conclusão do serviço</li>
+                        <li>Pix é a forma mais rápida e segura</li>
+                        <li>Emito recibo de pagamento</li>
+                        <li>Garantia de 30 dias após o reparo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTATO -->
+            <div id="contato" class="section">
+                <h2>Entre em Contato 📞</h2>
+                
+                <div class="contact-info">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Fale Comigo Agora!</h3>
+                    
+                    <a href="https://wa.me/SEU_NUMERO?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20conserto%20de%20celular." 
+                       class="btn-whatsapp" target="_blank" style="font-size: 1.2em;">
+                        💬 WhatsApp: (11) 917751914
+                    </a>
+
+                    <p style="margin-top: 30px; font-size: 1.05em;">
+                        <strong>📍 Localização:</strong><br>
+                        Rua , 123 - Bairro - Cidade/SP
+                    </p>
+
+                    <p style="margin-top: 20px; font-size: 1.05em;">
+                        <strong>⏰ Horário de Atendimento:</strong><br>
+                        Segunda a Sexta: 09:00 - 18:00<br>
+                        Sábado: 09:00 - 13:00<br>
+                        Domingo: Fechado
+                    </p>
+
+                    <p style="margin-top: 20px; font-size: 1.05em;">
+                        <strong>📧 Email:</strong><br>
+                        seu.matheuss1278@outlook.com
+                    </p>
+                </div>
+
+                <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #ffc107;">
+                    <h4 style="color: #856404; margin-bottom: 10px;">⚡ Resposta Rápida</h4>
+                    <p style="color: #856404;">
+                        Prefiro atender pelo WhatsApp! Respondo em até 1 hora durante o horário comercial.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SOBRE -->
+            <div id="sobre" class="section">
+                <h2>Sobre Mim 👨‍💼</h2>
+                
+                <div class="about-section">
+                    <p>
+                        <strong>Olá! Sou um técnico especializado em conserto de celulares</strong> com mais de 10 anos de experiência 
+                        no mercado. Comecei minha carreira como aprendiz e hoje sou um profissional reconhecido pela qualidade 
+                        e dedicação no atendimento.
+                    </p>
+
+                    <p>
+                        Trabalho com todas as marcas e modelos de celulares: iPhone, Samsung, Xiaomi, Motorola, LG, Nokia e muitas outras. 
+                        Meu objetivo é oferecer o melhor serviço possível, com peças originais e garantia em todos os trabalhos.
+                    </p>
+
+                    <p>
+                        <strong>Minha especialidade:</strong>
+                    </p>
+                    <ul style="margin-left: 20px;">
+                        <li>Troca de telas e displays</li>
+                        <li>Substituição de baterias</li>
+                        <li>Reparo de placas-mãe</li>
+                        <li>Resolução de problemas de software</li>
+                        <li>Manutenção preventiva</li>
+                    </ul>
+
+                    <div class="guarantee" style="margin-top: 30px;">
+                        <h4>🏆 Meu Compromisso com Você</h4>
+                        <ul style="margin-left: 20px;">
+                            <li>✅ Atendimento personalizado e atencioso</li>
+                            <li>✅ Diagnóstico gratuito do problema</li>
+                            <li>✅ Orçamento transparente e sem surpresas</li>
+                            <li>✅ Peças originais e de qualidade garantida</li>
+                            <li>✅ Garantia de 30 dias após o reparo</li>
+                            <li>✅ Prazo rápido de entrega</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-top: 30px; text-align: center; font-size: 1.2em; color: #667eea;">
+                        <strong>Confie em quem tem experiência! 🤝</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Conserto de Celulares - Todos os direitos reservados</p>
+            <p>Desenvolvido com ❤️ para oferecer o melhor serviço</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconder todas as seções
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remover classe active de todos os botões
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Adicionar classe active ao botão clicado
+            event.target.classList.add('active');
+        }
+
+        function enviarOrcamento(event) {
